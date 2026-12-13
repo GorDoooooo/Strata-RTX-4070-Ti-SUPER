@@ -1,0 +1,78 @@
+{
+  "exe": "build/pr-turbo/strata.exe",
+  "cwd": ".",
+  "model_name": "qwen4-35b-a3b-ud-iq4_xs",
+  "arch": "qwen4exp_q4_lite",
+  "tokenizer": "models/strata-iq4xs/pack/tokenizer",
+  "log": "logs/engine-v0229-turbo.log",
+  "reasoning_budget_tokens": 16384,
+  "gpu": 0,
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "STRATA_NO_ARENA_THP": "1",
+    "STRATA_PREFILL_ROUTED_STREAM": "1",
+    "STRATA_SELECT_TWO_PASS": "1",
+    "STRATA_DF2_HEAD": "native",
+    "STRATA_SUFFIX_SHADOW": "1",
+    "STRATA_NV8211": "1"
+  },
+  "vision": {
+    "exe": "build/official-qwen4/strata-vision.exe",
+    "mmproj": "models/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf",
+    "model": "models/strata-iq4xs/trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 8
+  },
+  "args": [
+    "--pack",
+    "models/strata-iq4xs/pack",
+    "--native",
+    "models/strata-iq4xs/trunk40.gguf",
+    "--native-dense-gguf",
+    "models/strata-iq4xs/trunk40.gguf",
+    "--ple-gguf",
+    "models/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--expert-profile",
+    "models/strata-iq4xs/expert-profile.bin",
+    "--expert-cache",
+    "6040",
+    "--resident-experts",
+    "--prefill",
+    "auto",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--kv-resident",
+    "20480",
+    "--conversation-cache-mib",
+    "3072",
+    "--vram-reserve-mib",
+    "512",
+    "--pool-workers",
+    "15",
+    "--vision"
+  ],
+  "user_args": [
+    "--spec",
+    "6",
+    "--draft-conf",
+    "0.35",
+    "--vram-reserve-mib",
+    "512"
+  ],
+  "aliases": [
+    "Qwen4-35B-A3B"
+  ],
+  "backend": "cuda",
+  "drafting": "dflash2",
+  "dflash2": {
+    "pack": "models/strata-iq4xs/qwen4-dflash2-q4-selq4.pack",
+    "family": "qwen4",
+    "tap": "block-input"
+  },
+  "qwen4_mtp": "models/strata-iq4xs/mtp-rt",
+  "qwen4_mtp_mode": "auto",
+  "qwen4_mtp_spec": 3
+}

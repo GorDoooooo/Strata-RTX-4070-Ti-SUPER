@@ -1,0 +1,15 @@
+/Strata/
+/build/
+/logs/
+/models/
+/state/
+.venv/
+__pycache__/
+*.gguf
+*.pack
+*.safetensors
+.env
+*.log
+*.bak
+*.exe
+*.dll
